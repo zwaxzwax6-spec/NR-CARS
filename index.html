@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NR Cars — Location de Véhicules Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --font-heading: 'Instrument Serif', serif;
+  --font-body: 'Barlow', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════ LIQUID GLASS ═══════════ */
+.liquid-glass {
+  background: rgba(255,255,255,0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+    rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+    rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.liquid-glass-strong {
+  background: rgba(255,255,255,0.03);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border: none;
+  box-shadow: 4px 4px 4px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass-strong::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.2) 20%,
+    rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+    rgba(255,255,255,0.2) 80%, rgba(255,255,255,0.5) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ═══════════ NAVBAR ═══════════ */
+.navbar {
+  position: fixed;
+  top: 16px;
+  left: 24px;
+  right: 24px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: top 0.4s ease;
+}
+.navbar.scrolled { top: 8px; }
+.nav-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.nav-pill {
+  border-radius: 9999px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-link {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: all 0.25s;
+  font-family: var(--font-body);
+}
+.nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.btn-solid {
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s;
+  margin-left: 4px;
+}
+.btn-solid:hover { background: rgba(255,255,255,0.88); }
+
+/* ═══════════ HERO ═══════════ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Video — full viewport cover */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Overlays */
+.hero-overlay-left {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    rgba(0,0,0,0.72) 0%,
+    rgba(0,0,0,0.45) 30%,
+    rgba(0,0,0,0.08) 60%,
+    transparent 100%
+  );
+}
+.hero-overlay-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 160px;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.45), transparent);
+}
+.hero-overlay-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 300px;
+  z-index: 2;
+  background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.5) 55%, transparent 100%);
+}
+
+/* Content — HARD LEFT */
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-left: clamp(40px, 6vw, 100px);
+  padding-right: 20%;
+  padding-bottom: 16vh;
+}
+
+/* Badge */
+.hero-badge {
+  border-radius: 9999px;
+  padding: 5px 6px 5px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.hero-badge-tag {
+  background: #fff;
+  color: #000;
+  border-radius: 9999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.hero-badge-text {
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  padding-right: 10px;
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Title */
+.hero-title {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(4rem, 8vw, 7.5rem);
+  color: #fff;
+  line-height: 0.88;
+  letter-spacing: -4px;
+  margin-bottom: 24px;
+  max-width: 620px;
+}
+
+/* Subtitle */
+.hero-sub {
+  color: rgba(255,255,255,0.45);
+  font-size: clamp(15px, 1.4vw, 17px);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: 36px;
+}
+
+/* CTAs */
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-glass {
+  border: none;
+  border-radius: 9999px;
+  padding: 14px 30px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+}
+.btn-glass:hover { background: rgba(255,255,255,0.1); }
+.btn-text {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  transition: color 0.25s;
+}
+.btn-text:hover { color: rgba(255,255,255,0.85); }
+
+/* ═══════════ ANIMATIONS ═══════════ */
+@keyframes blurWord {
+  0% { opacity: 0; filter: blur(14px); transform: translateY(45px); }
+  55% { opacity: 0.75; filter: blur(2px); transform: translateY(-2px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInBlur {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+.blur-word {
+  display: inline-block;
+  opacity: 0;
+  animation: blurWord 0.65s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+.anim-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+.anim-fade-in {
+  opacity: 0;
+  animation: fadeInBlur 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.icon-sm { width: 16px; height: 16px; }
+.icon-xs { width: 14px; height: 14px; }
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 768px) {
+  .navbar { left: 16px; right: 16px; }
+  .nav-link { display: none; }
+  .hero-content {
+    padding-left: 24px;
+    padding-right: 24px;
+    justify-content: flex-end;
+    padding-bottom: 12vh;
+  }
+  .hero-title { letter-spacing: -2px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR — centered top ═══════════ -->
+<nav class="navbar" id="navbar">
+  <img src="NR_logo.png" alt="NR Cars Loc" class="nav-logo-img">
+  <div class="nav-pill liquid-glass">
+    <a href="#" class="nav-link">Accueil</a>
+    <a href="#" class="nav-link">Véhicules</a>
+    <a href="#" class="nav-link">Tarifs</a>
+    <a href="#" class="nav-link">À propos</a>
+    <a href="#" class="nav-link">Contact</a>
+    <button class="btn-solid">Réserver <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+  </div>
+  <div style="width:48px"></div>
+</nav>
+
+<!-- ═══════════ HERO — full viewport ═══════════ -->
+<section class="hero">
+  <video class="hero-video" autoplay loop muted playsinline
+    src="https://res.cloudinary.com/duia2hrlv/video/upload/v1775003302/hf_20260401_000718_c2108368-3a23-4555-ae19-b5ae720f7009_nojhwk.mp4">
+  </video>
+
+  <div class="hero-overlay-left"></div>
+  <div class="hero-overlay-top"></div>
+  <div class="hero-overlay-bottom"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge liquid-glass anim-fade-up" style="animation-delay:0.15s">
+      <span class="hero-badge-tag">Nouveau</span>
+      <span class="hero-badge-text">Réservation en ligne disponible.</span>
+    </div>
+
+    <h1 class="hero-title" id="heroTitle"></h1>
+
+    <p class="hero-sub anim-fade-in" style="animation-delay:0.95s">
+      Des véhicules récents, entretenus, livrés où vous voulez. Location courte ou longue durée, sans compromis sur la qualité.
+    </p>
+
+    <div class="hero-ctas anim-fade-up" style="animation-delay:1.25s">
+      <button class="btn-glass liquid-glass-strong">
+        Réserver
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </button>
+      <button class="btn-text">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Voir la flotte
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const title = "Le Véhicule Qui Vous Ressemble";
+  const words = title.split(" ");
+  const el = document.getElementById("heroTitle");
+  words.forEach((word, i) => {
+    const span = document.createElement("span");
+    span.className = "blur-word";
+    span.style.animationDelay = (0.3 + i * 0.12) + "s";
+    span.textContent = word;
+    el.appendChild(span);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+  });
+})();
+
+window.addEventListener("scroll", () => {
+  document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 40);
+}, { passive: true });
+</script>
+
+</body>
+</html>
